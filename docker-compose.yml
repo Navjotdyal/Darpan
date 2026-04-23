@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - darpan_network
+
+  backend:
+    build: ./backend
+    ports:
+      - "5001:5001"
+    environment:
+      MONGODB_URI: mongodb://admin:password@mongodb:27017/darpan
+      JWT_SECRET: your-super-secret-jwt-key-change-this
+      NODE_ENV: development
+      FRONTEND_URL: http://localhost:3000
+    depends_on:
+      - mongodb
+    volumes:
+      - ./backend:/app
+      - ./backend/uploads:/app/uploads
+    networks:
+      - darpan_network
+
+  ml-service:
+    build: ./ml-service
+    ports:
+      - "5000:5000"
+    depends_on:
+      - backend
+    networks:
+      - darpan_network
+
+  pdf-parser:
+    build: ./pdf-parser
+    ports:
+      - "5002:5000"
+    depends_on:
+      - backend
+    networks:
+      - darpan_network
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: http://localhost:5001/api
+      REACT_APP_SOCKET_URL: http://localhost:5001
+    depends_on:
+      - backend
+    networks:
+      - darpan_network
+
+volumes:
+  mongo_data:
+
+networks:
+  darpan_network:
+    driver: bridge

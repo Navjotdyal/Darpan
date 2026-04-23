@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.env
+.env.local
+.DS_Store
+.vscode/
+.idea/
+.vs/
+*.log
+uploads/
+build/
+dist/
+.git/
