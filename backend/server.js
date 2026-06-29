@@ -28,6 +28,9 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/emissions', require('./routes/emissions'));
 app.use('/api/dashboard', require('./routes/dashboard'));
 app.use('/api/upload', require('./routes/upload'));
+app.use('/api/ml', require('./routes/ml'));
+app.use('/api/plants', require('./routes/plants'));
+app.use('/api/alerts', require('./routes/alerts'));
 
 // Socket.IO for real-time updates
 io.on('connection', (socket) => {

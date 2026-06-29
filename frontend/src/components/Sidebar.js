@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { LayoutDashboard, UploadCloud, TrendingUp, FileText, Factory, AlertTriangle, Cpu } from 'lucide-react';
+import nflLogo from '../assets/nfl-logo.jpg';
 
 const Sidebar = () => {
   const navItems = [
@@ -15,11 +16,14 @@ const Sidebar = () => {
 
   return (
     <div className="w-[180px] bg-[#0d0d0f] border-r border-border h-screen fixed top-0 left-0 flex flex-col z-20 font-sans">
-      <div className="h-10 border-b border-border flex items-center px-4 gap-2 shrink-0">
-        <div className="w-4 h-4 bg-primary flex items-center justify-center">
-          <div className="w-1.5 h-1.5 bg-white"></div>
-        </div>
-        <h1 className="text-sm font-black text-white tracking-widest uppercase mt-0.5">DARPAN</h1>
+      <div className="border-b border-border flex flex-col items-center py-3 px-3 gap-1.5 shrink-0">
+        <img
+          src={nflLogo}
+          alt="NFL Logo"
+          className="w-10 h-10 object-contain"
+          style={{ filter: 'drop-shadow(0 0 6px rgba(255,255,255,0.08))' }}
+        />
+        <h1 className="text-[10px] font-black text-white tracking-widest uppercase leading-none">DARPAN</h1>
       </div>
       
       <div className="px-4 py-4 text-[10px] font-bold text-textMuted tracking-widest uppercase">

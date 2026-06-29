@@ -59,3 +59,29 @@ export const upload = {
     });
   },
 };
+
+// ML Service APIs
+export const ml = {
+  getForecast: (params) => api.get('/ml/forecast', { params }),
+  getSuggestions: (params) => api.get('/ml/suggestions', { params }),
+};
+
+// Plants APIs
+export const plants = {
+  getAll: () => api.get('/plants'),
+  getById: (id) => api.get(`/plants/${id}`),
+  getStats: (id) => api.get(`/plants/${id}/stats`),
+  create: (data) => api.post('/plants', data),
+  update: (id, data) => api.put(`/plants/${id}`, data),
+  delete: (id) => api.delete(`/plants/${id}`),
+};
+
+// Alerts APIs
+export const alerts = {
+  getAll: (params) => api.get('/alerts', { params }),
+  getStats: (params) => api.get('/alerts/stats', { params }),
+  getById: (id) => api.get(`/alerts/${id}`),
+  updateStatus: (id, status) => api.patch(`/alerts/${id}/status`, { status }),
+};
+
+

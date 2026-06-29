@@ -6,6 +6,9 @@ import Dashboard from './components/Dashboard';
 import Layout from './components/Layout';
 import PDFUpload from './components/PDFUpload';
 import ReportGenerator from './components/ReportGenerator';
+import Forecast from './components/Forecast';
+import PlantManagement from './components/PlantManagement';
+import AlertManagement from './components/AlertManagement';
 import './index.css';
 
 // Placeholder components
@@ -32,9 +35,9 @@ function App() {
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path="/ingest" element={<ProtectedRoute><PDFUpload onUploadSuccess={() => {}} /></ProtectedRoute>} />
         <Route path="/reports" element={<ProtectedRoute><ReportGenerator /></ProtectedRoute>} />
-        <Route path="/forecast" element={<ProtectedRoute><Placeholder title="ML Emission Projections" /></ProtectedRoute>} />
-        <Route path="/plants" element={<ProtectedRoute><Placeholder title="Plant Management" /></ProtectedRoute>} />
-        <Route path="/alerts" element={<ProtectedRoute><Placeholder title="Alert Management" /></ProtectedRoute>} />
+        <Route path="/forecast" element={<ProtectedRoute><Forecast /></ProtectedRoute>} />
+        <Route path="/plants" element={<ProtectedRoute><PlantManagement /></ProtectedRoute>} />
+        <Route path="/alerts" element={<ProtectedRoute><AlertManagement /></ProtectedRoute>} />
         <Route path="/insights" element={<ProtectedRoute><Placeholder title="AI Insights" /></ProtectedRoute>} />
         
         <Route path="/" element={<Navigate to="/login" />} />

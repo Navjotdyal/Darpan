@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { auth } from '../api/api';
 import { useNavigate, Link } from 'react-router-dom';
+import nflLogo from '../assets/nfl-logo.jpg';
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -36,14 +37,17 @@ const Register = () => {
     <div className="flex justify-center items-center min-h-screen bg-background bg-grid-pattern font-sans py-8">
       <div className="bg-surface border border-border p-8 shadow-2xl w-96 relative">
         <div className="absolute top-0 left-0 w-full h-1 bg-secondary"></div>
-        <div className="flex flex-col items-center mb-8">
-          <div className="flex items-center gap-2 justify-center">
-            <div className="w-5 h-5 bg-secondary flex items-center justify-center">
-              <div className="w-2.5 h-2.5 bg-white"></div>
-            </div>
-            <h1 className="text-2xl font-black text-white tracking-widest uppercase">DARPAN</h1>
+        {/* NFL Logo + Branding */}
+        <div className="flex flex-col items-center mb-6 gap-3">
+          <div className="w-20 h-20 flex items-center justify-center bg-white rounded-lg p-1.5 shadow-lg">
+            <img src={nflLogo} alt="NFL Logo" className="w-full h-full object-contain" />
           </div>
-          <p className="text-[9px] font-bold text-textMuted tracking-[0.25em] uppercase mt-1">Digital Analysis & Reporting of Pollution</p>
+          <div className="text-center">
+            <h1 className="text-xl font-black text-white tracking-widest uppercase">DARPAN</h1>
+            <p className="text-[9px] text-textMuted tracking-[0.2em] uppercase font-bold mt-0.5">
+              Digital Analysis &amp; Reporting of Pollution
+            </p>
+          </div>
         </div>
         <div className="text-[10px] font-bold text-secondary tracking-widest uppercase mb-4 text-center border-b border-border pb-2">
           New Operator Registration

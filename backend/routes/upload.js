@@ -26,8 +26,7 @@ const upload = multer({
 // Demo plants for variety
 const PLANTS = [
   { plantId: 'PLANT-001', plantName: 'Panipat Unit' },
-  { plantId: 'PLANT-002', plantName: 'Bathinda Unit' },
-  { plantId: 'PLANT-003', plantName: 'Nangal Unit' },
+  { plantId: 'PLANT-002', plantName: 'Nangal Unit' },
 ];
 
 // Generate realistic randomized emission data
